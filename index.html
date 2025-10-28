@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Checkout Pro - Experiencia de compra premium con animaciones y accesibilidad">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="color-scheme" content="light dark">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Checkout Pro · Stepper Experience">
+  <meta property="og:description" content="Checkout interactivo con animaciones avanzadas y accesibilidad completa">
+  <meta property="og:type" content="website">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+  
+  <title>Checkout Pro · Stepper Experience</title>
+
+  <!-- Fuente (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <!-- Flujo principal -->
+    <section class="flow" id="flow">
+      <header class="header">
+        <div class="header__top">
+          <h1>Finalizar compra</h1>
+          <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+        
+        <nav class="stepper" aria-label="Progreso de compra">
+          <ol class="stepper__list" role="list" id="stepList"></ol>
+          <div class="stepper__bar" role="progressbar"
+               aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"
+               aria-label="Paso 1 de 5: Carrito">
+            <div class="stepper__bar-fill" id="barFill"></div>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Vistas dinámicas -->
+      <section id="views" class="views" aria-live="polite"></section>
+
+      <footer class="actions">
+        <button id="prev" class="btn btn--magnetic" type="button" aria-label="Volver al paso anterior" disabled>
+          <span aria-hidden="true">⟵</span> Atrás
+        </button>
+        
+        <button id="next" class="btn btn--primary btn--magnetic" type="button" aria-label="Continuar al siguiente paso">
+          Siguiente <span aria-hidden="true">⟶</span>
+        </button>
+        
+        <button id="submit" class="btn btn--success" type="button" style="display: none;" aria-label="Completar pedido">
+          <span aria-hidden="true">✅</span> Completar pedido
+        </button>
+      </footer>
+    </section>
+
+    <!-- Resumen lateral -->
+    <aside class="summary" aria-labelledby="summary-title">
+      <div class="summary__title">
+        <h2 id="summary-title">Resumen del pedido</h2>
+        <button id="clearCart" class="link" type="button" aria-label="Vaciar carrito de compra">
+          <span aria-hidden="true">🗑️</span> Vaciar
+        </button>
+      </div>
+
+      <!-- Estado vacío del carrito -->
+      <div id="emptyCart" class="empty-state" aria-live="polite" hidden>
+        <p>🛒 Tu carrito está vacío</p>
+        <small>Añade productos para continuar</small>
+      </div>
+
+      <ul id="cart" class="cart" aria-label="Productos en el carrito"></ul>
+
+      <!-- Loading state para cálculos -->
+      <div class="calc" aria-busy="false" id="calcSection">
+        <div><span>Subtotal</span><strong id="subtotal">0,00 €</strong></div>
+        <div><span>Envío</span><strong id="shipping">—</strong></div>
+        <div><span>IVA (21%)</span><strong id="vat">—</strong></div>
+        <div class="total" aria-label="Total a pagar">
+          <span>Total</span><strong id="total">0,00 €</strong>
+        </div>
+      </div>
+
+      <form id="couponForm" class="coupon" novalidate>
+        <label for="coupon">¿Tienes cupón?</label>
+        <div class="row">
+          <input id="coupon" name="coupon" autocomplete="off" placeholder="p.ej. REY10" aria-describedby="couponMsg" />
+          <button class="btn" type="submit">Aplicar</button>
+        </div>
+        <p id="couponMsg" class="hint" aria-live="polite"></p>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Toast accesible mejorado -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" aria-relevant="additions">
+    <div class="toast__content">
+      <span class="toast__message" id="toastMessage"></span>
+      <button class="toast__close" aria-label="Cerrar notificación">×</button>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading-overlay" aria-live="polite" aria-busy="true" hidden>
+    <div class="loading-spinner" aria-label="Procesando..."></div>
+    <p>Procesando tu pedido...</p>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
